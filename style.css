@@ -1,0 +1,15 @@
+body{margin:0;font:16px/1.6 system-ui,Arial,sans-serif;color:#111;background:#fff}
+main{max-width:640px;margin:0 auto;padding:32px 16px}
+h1{font-size:2rem;margin:0 0 8px}
+h2{font-size:1.1rem;margin:0 0 8px}
+img{display:block;width:100%;height:auto;margin:20px 0}
+hr{border:0;border-top:1px solid #ccc;margin:24px 0}
+code{background:#eee;padding:1px 5px}
+a{color:#0645ad}
+.bar{border:1px solid #ccc;margin:12px 0}
+.bar .row{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-top:1px solid #ddd}
+.bar .row:first-child{border-top:0}
+.bar .head{background:#f3f3f3;font-weight:600}
+.bar .meta{color:#666;white-space:nowrap}
+.bar a{word-break:break-all}
+.note{color:#666;font-size:.9rem}
