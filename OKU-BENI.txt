@@ -1,0 +1,30 @@
+OPENROAD
+========
+Calistirmak icin: OpenRoad.exe dosyasina cift tikla.
+Klasordeki dosyalarin hepsi ayni yerde kalmali (OpenRoad.exe, SDL2.dll, libwinpthread-1.dll ve .bin / .tex model dosyalari).
+Gereksinim: OpenGL 3.3 destekli ekran karti (Intel HD 4600 / GT 740M yeterli).
+
+OYUN
+  Karli yolda beyaz kamyonetle surersin. Yol boyunca altin paralar var.
+  Paranin uzerinden gecince toplanir, "ding" sesi gelir.
+  Toplam para pencere basliginda gorunur: "OpenRoad - Para: 12".
+  Ortada buzlu bir nehir gecisi var.
+
+KONTROLLER
+  W / Yukari ok    Gaz
+  S / Asagi ok     Fren / geri vites
+  A D / Yan oklar  Direksiyon
+  Bosluk           El freni
+  C                Kamera degistir (takip / yan alcak / kaput ustu)
+  Fare surukle     Kamerayi cevir
+  R                Araci yola oturt (ters donunce)
+  F veya F11       Tam ekran
+  F1               Grafik kalitesi (golge, yansima, agac detayi)
+  H                Farlar
+  Esc              Cikis
+  Gamepad: sol analog direksiyon, RT gaz, LT fren, A el freni
+
+NOTLAR
+- FPS 24'un altina duserse oyun kaliteyi kendisi dusurur. Yine yavassa F1 ile kaliteyi dusur.
+- Sorun olursa OpenRoad.exe yanindaki openroad.log dosyasini gonder.
+- Kamyonet, agaclar ve jeton modelleri senin gonderdigin GLB dosyalarindan uretildi.
