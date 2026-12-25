@@ -4,7 +4,7 @@ A 3D snow off-road game with no score. Drive a pickup truck down a snowy road an
 
 ![OpenRoad screenshot](screenshot.jpg)
 
-![OpenSource screenshot](images.jpg)
+![OpenSource screenshot](images.png)
 
 ## Download
 
