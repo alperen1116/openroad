@@ -35,7 +35,12 @@ jobs:
         working-directory: OpenRoad-Android/android
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
+          for i in 1 2 3 4; do
+            ./gradlew --no-daemon assembleDebug && exit 0
+            echo "Deneme $i basarisiz, 60 sn bekleniyor"
+            sleep 60
+          done
+          exit 1
       - run: cp OpenRoad-Android/android/app/build/outputs/apk/debug/app-debug.apk OpenRoad.apk
       - uses: actions/upload-artifact@v4
         with:
