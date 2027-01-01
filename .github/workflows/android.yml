@@ -26,6 +26,14 @@ jobs:
       - name: Android.mk yolunu duzelt
         run: |
           printf 'JNI_PATH := $(call my-dir)\ninclude $(JNI_PATH)/SDL/Android.mk\ninclude $(JNI_PATH)/src/Android.mk\n' > OpenRoad-Android/android/app/jni/Android.mk
+      - name: Bullet importer dosyasini cikar
+        run: |
+          sed -i "s#-name '\*.cpp')#-name '*.cpp' ! -name 'btCollisionWorldImporter.cpp')#" OpenRoad-Android/android/app/jni/src/Android.mk
+          grep BULLET_SRC OpenRoad-Android/android/app/jni/src/Android.mk | head -1
+      - name: C++ kutuphanesi ekle
+        run: |
+          echo 'APP_STL := c++_static' >> OpenRoad-Android/android/app/jni/Application.mk
+          cat OpenRoad-Android/android/app/jni/Application.mk
       - name: Android SDK
         run: |
           SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
