@@ -23,6 +23,9 @@ jobs:
           cd ..
           git clone --depth 1 --branch 1.0.0 https://github.com/g-truc/glm glm
           rm -rf SDL/.git bullet3/.git glm/.git
+      - name: Android.mk yolunu duzelt
+        run: |
+          printf 'JNI_PATH := $(call my-dir)\ninclude $(JNI_PATH)/SDL/Android.mk\ninclude $(JNI_PATH)/src/Android.mk\n' > OpenRoad-Android/android/app/jni/Android.mk
       - name: Android SDK
         run: |
           SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
