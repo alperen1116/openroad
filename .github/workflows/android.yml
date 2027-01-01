@@ -5,11 +5,12 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+      - name: Zip indir
+        run: curl -fL -o OpenRoad-Android.zip "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}/OpenRoad-Android.zip"
       - run: unzip -q OpenRoad-Android.zip
       - run: sh OpenRoad-Android/android/fetch-deps.sh
       - name: Android SDK
