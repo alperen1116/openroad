@@ -12,7 +12,17 @@ jobs:
       - name: Zip indir
         run: curl -fL -o OpenRoad-Android.zip "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}/OpenRoad-Android.zip"
       - run: unzip -q OpenRoad-Android.zip
-      - run: sh OpenRoad-Android/android/fetch-deps.sh
+      - name: Kutuphaneleri indir
+        run: |
+          cd OpenRoad-Android/android/app/jni
+          git clone --depth 1 --branch release-2.30.9 https://github.com/libsdl-org/SDL SDL
+          git init -q bullet3
+          cd bullet3
+          git fetch -q --depth 1 https://github.com/bulletphysics/bullet3 2c204c49e56ed15ec5fcfa71d199ab6d6570b3f5
+          git checkout -q FETCH_HEAD
+          cd ..
+          git clone --depth 1 --branch 1.0.0 https://github.com/g-truc/glm glm
+          rm -rf SDL/.git bullet3/.git glm/.git
       - name: Android SDK
         run: |
           SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
